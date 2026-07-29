@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Etch-a-Sketch</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div id="grid-container"></div>
+    <script>
+        const container = document.getElementById('grid-container');
+        const GRID_SIZE = 16;
+        const TOTAL_SQUARES = GRID_SIZE ** 2;
+
+        function createGrid() {
+            container.textContent = "";
+
+            for(let i = 0; i < TOTAL_SQUARES; i++) {
+                const square = document.createElement('div');
+                square.classList.add('grid-square');
+                container.appendChild(square);
+            }
+        }
+
+        createGrid();
+    </script>
+    
+</body>
+</html>
