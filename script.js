@@ -1,6 +1,14 @@
 const container = document.getElementById('grid-container');
 const resetBtn = document.getElementById('reset-btn');
 
+function getRandomColor() {
+    const r = Math.floor(Math.random() * 256);
+    const g = Math.floor(Math.random() * 256);
+    const b = Math.floor(Math.random() * 256);
+    
+    return `rgb(${r}, ${g}, ${b})`;
+}
+
 function createGrid(squaresPerSide = 16) {
     container.replaceChildren();
 
@@ -14,8 +22,20 @@ function createGrid(squaresPerSide = 16) {
         square.style.flex = `0 0 ${squareSizePercent}%`;
         square.style.height = `${squareSizePercent}%`;
 
+        let passes = 0;
+
         square.addEventListener('mouseover', () => {
-            square.classList.add('active');
+            if(passes === 0) {
+                square.style.backgroundColor = getRandomColor();
+                square.style.borderColor = 'transparent';
+            } 
+
+            if(passes < 10) {
+                passes++;
+            }
+
+            const brightness = 100 - (passes * 10);
+            square.style.filter = `brightness(${brightness}%)`;
         });
 
         container.appendChild(square);
